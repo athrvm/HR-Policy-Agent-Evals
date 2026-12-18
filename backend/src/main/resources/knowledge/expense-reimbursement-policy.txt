@@ -1,0 +1,5 @@
+Expense Reimbursement Policy:
+- Approved expense claims are reimbursed within 7 business days after final approval via direct payroll deposit.
+- Itemized receipts must be uploaded within 14 calendar days of the transaction date; claims without valid itemized receipts will be rejected.
+- Travel, client meals, and office supply expenses up to INR 10,000 require direct manager approval.
+- Single expense claims exceeding INR 10,000 require both manager approval and Finance pre-approval before disbursement.

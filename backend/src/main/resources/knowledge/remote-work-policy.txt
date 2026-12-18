@@ -1,0 +1,5 @@
+Remote Work Policy:
+- Full-time employees who have completed their 90-day probation period may work remotely up to 2 days per week under the hybrid schedule.
+- Core collaboration hours are 10:00 AM to 4:00 PM in the employee's primary office time zone, during which remote staff must remain reachable on Slack and video calls.
+- Employees may request temporary full-remote work ("work from anywhere") for up to 20 business days per calendar year with manager approval submitted at least 5 business days ahead.
+- Remote work must be performed from a secure private network; public Wi-Fi requires the company VPN.
