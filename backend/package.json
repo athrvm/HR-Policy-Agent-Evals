@@ -1,0 +1,23 @@
+{
+  "name": "hr-policy-assistant",
+  "version": "1.0.0",
+  "description": "HR Employee Leave & Expense Policy Assistant with RAG, Gemini function calling, request-scoped tool tracing, and automated LLM-as-a-judge evaluation.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main/HrAssistantApplication.js",
+    "test": "node --test src/test/HrAssistantApplicationTests.js src/test/GeminiClientTests.js",
+    "eval": "node --test src/test/HrAssistantEvalTest.js",
+    "eval:mock": "node src/test/HrAssistantEvalTest.js --mock",
+    "ui:install": "npm --prefix ../frontend install",
+    "ui:dev": "npm --prefix ../frontend run dev",
+    "ui:build": "npm --prefix ../frontend run build"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}

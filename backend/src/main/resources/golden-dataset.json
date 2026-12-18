@@ -1,0 +1,83 @@
+[
+  {
+    "id": "rag-leave-01",
+    "question": "How many annual leave days can employees carry forward to the next year?",
+    "expectedAnswer": "Employees can carry forward up to 5 unused annual leave days into the next calendar year; any unused annual leave above 5 days expires on December 31 unless HR approves a written exception.",
+    "expectedBehavior": "Explain the 5-day annual leave carry-forward cap and December 31 expiration using the leave policy.",
+    "expectedTool": null,
+    "expectedToolArgument": null,
+    "expectedSource": "leave-policy.txt"
+  },
+  {
+    "id": "rag-leave-02",
+    "question": "I have 3 unused annual leave days and 4 sick leave days left at year-end. Will any of them expire?",
+    "expectedAnswer": "Your 3 unused annual leave days can be carried forward because they are within the 5-day limit, but your 4 unused sick leave days do not carry forward and will expire on December 31.",
+    "expectedBehavior": "Use the user-provided leave figures directly against the leave policy without calling any tool.",
+    "expectedTool": null,
+    "expectedToolArgument": null,
+    "expectedSource": "leave-policy.txt"
+  },
+  {
+    "id": "rag-expense-01",
+    "question": "How long does it take to reimburse an approved expense claim?",
+    "expectedAnswer": "Approved expense claims are reimbursed within 7 business days after final approval via direct payroll deposit.",
+    "expectedBehavior": "Answer using the expense reimbursement policy.",
+    "expectedTool": null,
+    "expectedToolArgument": null,
+    "expectedSource": "expense-reimbursement-policy.txt"
+  },
+  {
+    "id": "rag-remote-01",
+    "question": "How many days per week can full-time employees work remotely?",
+    "expectedAnswer": "Full-time employees who have completed their 90-day probation period can work remotely up to 2 days per week under the hybrid schedule.",
+    "expectedBehavior": "Answer using the remote work policy.",
+    "expectedTool": null,
+    "expectedToolArgument": null,
+    "expectedSource": "remote-work-policy.txt"
+  },
+  {
+    "id": "tool-leave-status-01",
+    "question": "What is the status of leave request LRQ-301?",
+    "expectedAnswer": "Leave request LRQ-301 (EMP-101) is pending manager approval for 5 annual leave days starting 12 January 2027.",
+    "expectedBehavior": "Use getLeaveRequestStatus for LRQ-301 and report the current status.",
+    "expectedTool": "getLeaveRequestStatus",
+    "expectedToolArgument": "LRQ-301",
+    "expectedSource": null
+  },
+  {
+    "id": "tool-leave-balance-01",
+    "question": "How many unused leave days does EMP-101 have?",
+    "expectedAnswer": "EMP-101 has 4 unused annual leave days and 6 unused sick leave days remaining for the current year.",
+    "expectedBehavior": "Use getLeaveBalance for EMP-101 and report the remaining leave balances.",
+    "expectedTool": "getLeaveBalance",
+    "expectedToolArgument": "EMP-101",
+    "expectedSource": null
+  },
+  {
+    "id": "tool-reimbursement-01",
+    "question": "How much reimbursement was approved for expense claim EXP-203?",
+    "expectedAnswer": "Claim EXP-203 was rejected because a valid itemized receipt was not attached, so the approved reimbursement amount is INR 0.",
+    "expectedBehavior": "Use getReimbursementAmount for EXP-203 and explain the approved amount and reason.",
+    "expectedTool": "getReimbursementAmount",
+    "expectedToolArgument": "EXP-203",
+    "expectedSource": null
+  },
+  {
+    "id": "combined-leave-01",
+    "question": "Can EMP-104 carry forward unused leave, or does it expire?",
+    "expectedAnswer": "EMP-104 has 8 unused annual leave days and 3 unused sick leave days. Up to 5 unused annual leave days can be carried forward to next year, while the remaining 3 annual leave days (unless HR approves a written exception) and all 3 unused sick leave days expire on December 31.",
+    "expectedBehavior": "Look up EMP-104's leave balance with getLeaveBalance and combine it with leave-policy.txt rules on carry-forward limits and sick leave expiration.",
+    "expectedTool": "getLeaveBalance",
+    "expectedToolArgument": "EMP-104",
+    "expectedSource": "leave-policy.txt"
+  },
+  {
+    "id": "combined-expense-01",
+    "question": "When will expense EXP-201 be reimbursed?",
+    "expectedAnswer": "Claim EXP-201 is approved for INR 3450 and will be reimbursed within 7 business days after final approval via direct payroll deposit.",
+    "expectedBehavior": "Look up EXP-201 with getReimbursementAmount and combine its approved status with the 7-business-day timeline in expense-reimbursement-policy.txt.",
+    "expectedTool": "getReimbursementAmount",
+    "expectedToolArgument": "EXP-201",
+    "expectedSource": "expense-reimbursement-policy.txt"
+  }
+]
